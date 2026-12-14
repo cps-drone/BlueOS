@@ -2,6 +2,7 @@
 from typing import List, Optional, Type
 
 from flight_controller_detector.linux.argonot import Argonot
+from flight_controller_detector.linux.cps_signal_board import CPSSignalBoard
 from flight_controller_detector.linux.linux_boards import LinuxFlightController
 from flight_controller_detector.linux.navigator import NavigatorPi4, NavigatorPi5
 from loguru import logger

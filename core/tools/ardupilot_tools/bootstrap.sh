@@ -37,6 +37,14 @@ download_if_not_exists "https://firmware.ardupilot.org/Sub/stable-4.5.3/Pixhawk1
 download_if_not_exists "https://firmware.ardupilot.org/Sub/stable-4.5.3/Pixhawk4/ardusub.apj" \
                        "$AUTOPILOT_DEFAULT_FIRMWARE_PATH/ardupilot_pixhawk4"
 
+# CPS Signal board firmware (ArduSub built for the CPSSignal / CPSSignal64 boards)
+# ships with the image, since it is not on firmware.ardupilot.org
+CPS_FIRMWARE_PATH="$(dirname "$(readlink -f "$0")")/cps"
+mkdir -p "$AUTOPILOT_DEFAULT_FIRMWARE_PATH"
+for firmware in ardupilot_cpssignal ardupilot_cpssignal64; do
+    install -m 755 "$CPS_FIRMWARE_PATH/$firmware" "$AUTOPILOT_DEFAULT_FIRMWARE_PATH/$firmware"
+done
+
 # Wait for all background jobs to finish
 wait
 echo "All downloads completed."

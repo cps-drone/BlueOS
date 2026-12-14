@@ -351,6 +351,12 @@ class AutoPilotManager(metaclass=Singleton):
                     pathlib.Path("/root/blueos-files/ardupilot-manager/default/ardupilot_navigator64"),
                     board,
                 )
+            elif self.firmware_manager.is_default_firmware_available(board.platform):
+                # boards whose default firmware ships in the image (e.g. CPS Signal board)
+                await self.firmware_manager.install_firmware_from_file(
+                    self.firmware_manager.default_firmware_path(board.platform),
+                    board,
+                )
             else:
                 raise NoDefaultFirmwareAvailable(
                     f"No firmware installed for '{board.platform}' and no default firmware available. Please install the firmware manually."

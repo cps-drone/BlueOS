@@ -281,7 +281,7 @@ export default Vue.extend({
       if (!boardname) {
         return false
       }
-      return ['Navigator', 'Navigator64', 'SITL'].includes(boardname)
+      return ['Navigator', 'Navigator64', 'CPS Signal Board', 'CPS Signal Board 64', 'SITL'].includes(boardname)
     },
     is_external_board(): boolean {
       return autopilot.current_board?.name === 'Manual'

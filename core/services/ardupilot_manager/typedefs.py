@@ -122,6 +122,8 @@ class Platform(str, Enum):
     Navigator = "navigator"
     Navigator64 = "navigator64"
     Argonot = "argonot"
+    CPSSignal = "CPSSignal"
+    CPSSignal64 = "CPSSignal64"
     SITL = get_sitl_platform_name(machine())
     Manual = "Manual"
 
@@ -137,6 +139,8 @@ class Platform(str, Enum):
             Platform.Navigator: PlatformType.Linux,
             Platform.Navigator64: PlatformType.Linux,
             Platform.Argonot: PlatformType.Linux,
+            Platform.CPSSignal: PlatformType.Linux,
+            Platform.CPSSignal64: PlatformType.Linux,
             Platform.SITL: PlatformType.SITL,
             Platform.Manual: PlatformType.Manual,
         }
