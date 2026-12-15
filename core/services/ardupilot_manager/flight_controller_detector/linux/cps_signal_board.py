@@ -1,8 +1,18 @@
+import platform
 from typing import Any, ClassVar, Dict, Optional, Tuple
 
 from commonwealth.utils.general import CpuType, get_cpu_type
+from elftools.elf.elffile import ELFFile
 from flight_controller_detector.linux.navigator import NavigatorPi4
 from typedefs import Platform
+
+
+def running_64bit_userland() -> bool:
+    """Same check as Navigator: a 64-bit kernel can run a 32-bit userland, so look at the interpreter."""
+    if platform.machine() != "aarch64":
+        return False
+    with open("/proc/self/exe", "rb") as f:
+        return bool(ELFFile(f).get_machine_arch() == "AArch64")
 
 
 class CPSSignalBoard(NavigatorPi4):
@@ -26,8 +36,7 @@ class CPSSignalBoard(NavigatorPi4):
 
     def __init__(self, **data: Any) -> None:
         super().__init__(**data)
-        # Navigator.__init__ picks the 32/64-bit platform from the running interpreter
-        if self.platform == Platform.Navigator64:
+        if running_64bit_userland():
             self.name = "CPS Signal Board 64"
             self.platform = Platform.CPSSignal64
         else:
